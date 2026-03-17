@@ -103,6 +103,7 @@ Operational notes:
 - Runtime paths transparently decrypt protected values.
 - If the key changes unexpectedly, previously protected rows will no longer decrypt and the affected gateway/webhook secret must be rotated.
 - Treat key changes like a credential-rotation event, not a normal config tweak.
+- If secrets stop working after a deploy or config change, use the [secret protection key troubleshooting guide](../troubleshooting/secret-protection-key.md).
 
 ## Common issues
 

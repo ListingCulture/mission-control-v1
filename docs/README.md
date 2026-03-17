@@ -12,6 +12,7 @@ This folder is the documentation home for **OpenClaw Mission Control**.
 - [Operations](./operations/README.md)
 - [Troubleshooting](./troubleshooting/README.md)
 - [Gateway agent provisioning and check-in troubleshooting](./troubleshooting/gateway-agent-provisioning.md)
+- [Secret protection key rollout and recovery](./troubleshooting/secret-protection-key.md)
 - [Gateway WebSocket protocol](./openclaw_gateway_ws.md)
 - [OpenClaw baseline configuration](./openclaw_baseline_config.md)
 

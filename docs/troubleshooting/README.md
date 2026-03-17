@@ -1,6 +1,7 @@
 # Troubleshooting
 
 - [Gateway agent provisioning and check-in](./gateway-agent-provisioning.md)
+- [Secret protection key rollout and recovery](./secret-protection-key.md)
 
 ## Common issues
 

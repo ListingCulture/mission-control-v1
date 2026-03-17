@@ -23,6 +23,13 @@ See `.env.example` for defaults and required values.
 - **Default:** `1048576` (1 MiB)
 - **Purpose:** Maximum accepted inbound webhook payload size before the API returns `413 Content Too Large`.
 
+### `SECRET_PROTECTION_KEY`
+
+- **Default:** _(blank / disabled)_
+- **Purpose:** Enables at-rest protection for newly written gateway tokens and board webhook secrets.
+- **Behavior:** When blank, secret writes are stored as plaintext for compatibility. When set, newly written secret values are encrypted before persistence and transparently decrypted on read/use.
+- **Gotcha:** Existing plaintext rows remain readable after enabling this, but previously encrypted rows depend on the same key. Do not rotate this value casually; use a controlled secret-rotation workflow for affected gateway tokens / webhook secrets.
+
 ### `RATE_LIMIT_BACKEND`
 
 - **Default:** `memory`

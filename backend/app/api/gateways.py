@@ -10,6 +10,7 @@ from sqlmodel import col
 
 from app.api.deps import require_org_admin
 from app.core.auth import AuthContext, get_auth_context
+from app.core.secret_protection import protect_secret
 from app.db import crud
 from app.db.pagination import paginate
 from app.db.session import get_session
@@ -103,6 +104,7 @@ async def create_gateway(
         disable_device_pairing=payload.disable_device_pairing,
     )
     data = payload.model_dump()
+    data["token"] = protect_secret(data.get("token"))
     gateway_id = uuid4()
     data["id"] = gateway_id
     data["organization_id"] = ctx.organization.id
@@ -141,6 +143,8 @@ async def update_gateway(
         organization_id=ctx.organization.id,
     )
     updates = payload.model_dump(exclude_unset=True)
+    if "token" in updates:
+        updates["token"] = protect_secret(updates.get("token"))
     if (
         "url" in updates
         or "token" in updates

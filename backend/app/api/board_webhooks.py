@@ -16,6 +16,7 @@ from app.core.client_ip import get_client_ip
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.rate_limit import webhook_ingest_limiter
+from app.core.secret_protection import protect_secret
 from app.core.time import utcnow
 from app.db import crud
 from app.db.pagination import paginate
@@ -375,7 +376,7 @@ async def create_board_webhook(
         agent_id=payload.agent_id,
         description=payload.description,
         enabled=payload.enabled,
-        secret=payload.secret,
+        secret=protect_secret(payload.secret),
         signature_header=payload.signature_header,
     )
     await crud.save(session, webhook)
@@ -412,6 +413,8 @@ async def update_board_webhook(
     )
     updates = payload.model_dump(exclude_unset=True)
     if updates:
+        if "secret" in updates:
+            updates["secret"] = protect_secret(updates.get("secret"))
         await _validate_agent_id(
             session=session,
             board=board,

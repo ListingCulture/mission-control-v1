@@ -48,6 +48,15 @@ Missing or invalid signatures return `403 Forbidden`. If no secret is configured
 
 Webhook ingest enforces a payload size limit (default **1 MB** / 1,048,576 bytes, configurable via `WEBHOOK_MAX_PAYLOAD_BYTES`). Both the `Content-Length` header and the actual streamed body size are checked. Payloads exceeding this limit return `413 Content Too Large`.
 
+## Persisted secret protection
+
+Mission Control can protect newly written gateway tokens and board webhook secrets at rest when `SECRET_PROTECTION_KEY` is set.
+
+- When unset, secret storage remains plaintext for compatibility.
+- When set, new gateway tokens and webhook secrets are encrypted before persistence.
+- Runtime use transparently decrypts protected values, and legacy plaintext rows continue to work.
+- Changing the key without rotating affected secrets will strand previously encrypted values.
+
 ## Gateway tokens
 
 Gateway tokens are currently returned in API responses. A future release will redact them from read endpoints (replacing the raw value with a `has_token` boolean). Until then, treat gateway API responses as sensitive.

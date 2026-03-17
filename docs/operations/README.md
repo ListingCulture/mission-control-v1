@@ -93,6 +93,17 @@ Set `RATE_LIMIT_BACKEND` to choose the storage backend:
 
 When using the in-memory backend in multi-process deployments, also apply rate limiting at the reverse proxy layer (nginx `limit_req`, Caddy rate limiting, etc.).
 
+## Secret protection rollout
+
+If you plan to use Mission Control beyond local/dev evaluation, set `SECRET_PROTECTION_KEY` before operators begin creating or updating gateway tokens and webhook secrets.
+
+Operational notes:
+
+- Enabling the key affects new writes; existing plaintext rows remain usable.
+- Runtime paths transparently decrypt protected values.
+- If the key changes unexpectedly, previously protected rows will no longer decrypt and the affected gateway/webhook secret must be rotated.
+- Treat key changes like a credential-rotation event, not a normal config tweak.
+
 ## Common issues
 
 ### Frontend loads but API calls fail

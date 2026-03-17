@@ -35,10 +35,19 @@ Key variables (from `.env.example` / `compose.yml`):
 - Backend:
   - `DB_AUTO_MIGRATE` (default `true` in compose)
   - `CORS_ORIGINS` (default `http://localhost:3000`)
+  - `SECRET_PROTECTION_KEY` (strongly recommended before production use; protects newly written gateway tokens and webhook secrets at rest)
 - Security headers (see [configuration reference](../reference/configuration.md)):
   - `SECURITY_HEADER_X_CONTENT_TYPE_OPTIONS` (default `nosniff`)
   - `SECURITY_HEADER_X_FRAME_OPTIONS` (default `DENY`)
   - `SECURITY_HEADER_REFERRER_POLICY` (default `strict-origin-when-cross-origin`)
+
+### Secret-protection deployment note
+
+Before a real production rollout, set `SECRET_PROTECTION_KEY` to a strong, deployment-specific value and keep it stable.
+
+- New gateway tokens and webhook secrets written after this is set will be protected at rest.
+- Existing plaintext rows remain readable.
+- Do not rotate this value casually; previously protected rows depend on the same key until their secrets are intentionally rotated.
 
 ### 2) Start the stack
 
